@@ -1,0 +1,37 @@
+-- QLST-De9 | MySQL 8.0.16+ | Chạy trong một schema trống.
+CREATE TABLE tblMatHang (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL,
+    donGia BIGINT NOT NULL,
+    CHECK (donGia >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblNhanVien (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    hoTen VARCHAR(120) NOT NULL,
+    vaiTro VARCHAR(120) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblDonHang (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ngayDat DATETIME NOT NULL,
+    trangThai VARCHAR(120) NOT NULL,
+    nguoiGiaoId BIGINT NULL,
+    CHECK (trangThai IN ('CHUA_XUAT','DA_XUAT')),
+    CHECK (trangThai <> 'DA_XUAT' OR nguoiGiaoId IS NOT NULL)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblDongDon (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    donId BIGINT NOT NULL,
+    hangId BIGINT NOT NULL,
+    soLuong INT NOT NULL,
+    donGiaBan BIGINT NOT NULL,
+    UNIQUE (donId, hangId),
+    CHECK (soLuong > 0),
+    CHECK (donGiaBan >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE tblDonHang ADD FOREIGN KEY (nguoiGiaoId) REFERENCES tblNhanVien(id);
+ALTER TABLE tblDongDon ADD FOREIGN KEY (donId) REFERENCES tblDonHang(id) ON DELETE CASCADE;
+ALTER TABLE tblDongDon ADD FOREIGN KEY (hangId) REFERENCES tblMatHang(id);

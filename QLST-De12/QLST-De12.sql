@@ -1,0 +1,40 @@
+-- QLST-De12 | MySQL 8.0.16+ | Chạy trong một schema trống.
+CREATE TABLE tblKhachHang (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    hoTen VARCHAR(120) NOT NULL,
+    dienThoai VARCHAR(120) NOT NULL,
+    UNIQUE (dienThoai)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblHoaDon (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    khachId BIGINT NOT NULL,
+    ngayBan DATETIME NOT NULL,
+    tongTien BIGINT NOT NULL,
+    CHECK (tongTien >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblDongBan (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    hoaDonId BIGINT NOT NULL,
+    hangId BIGINT NOT NULL,
+    soLuong INT NOT NULL,
+    donGiaBan BIGINT NOT NULL,
+    UNIQUE (hoaDonId, hangId),
+    CHECK (soLuong > 0),
+    CHECK (donGiaBan >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblMatHang (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL,
+    donGia BIGINT NOT NULL,
+    CHECK (donGia >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE tblHoaDon ADD FOREIGN KEY (khachId) REFERENCES tblKhachHang(id);
+ALTER TABLE tblDongBan ADD FOREIGN KEY (hoaDonId) REFERENCES tblHoaDon(id) ON DELETE CASCADE;
+ALTER TABLE tblDongBan ADD FOREIGN KEY (hangId) REFERENCES tblMatHang(id);
+
+-- BEGIN REPORT VIEWS
+CREATE VIEW vHoaDonBan AS SELECT id AS hoaDonId,khachId,ngayBan,tongTien FROM tblHoaDon;

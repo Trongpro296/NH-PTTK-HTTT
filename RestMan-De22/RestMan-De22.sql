@@ -1,0 +1,23 @@
+-- RestMan-De22 | MySQL 8.0.16+ | Chạy trong một schema trống.
+CREATE TABLE tblMonAn (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL,
+    theLoai VARCHAR(120) NOT NULL,
+    donGia BIGINT NOT NULL,
+    CHECK (donGia >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblCombo (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblMonTrongCombo (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    comboId BIGINT NOT NULL,
+    monId BIGINT NOT NULL,
+    UNIQUE (comboId, monId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE tblMonTrongCombo ADD FOREIGN KEY (comboId) REFERENCES tblCombo(id) ON DELETE CASCADE;
+ALTER TABLE tblMonTrongCombo ADD FOREIGN KEY (monId) REFERENCES tblMonAn(id);

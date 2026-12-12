@@ -1,0 +1,34 @@
+-- RestMan-De18 | MySQL 8.0.16+ | Chạy trong một schema trống.
+CREATE TABLE tblMonAn (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL,
+    loaiId BIGINT NOT NULL,
+    donGia BIGINT NOT NULL,
+    CHECK (donGia >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblBan (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    soBan VARCHAR(120) NOT NULL,
+    UNIQUE (soBan)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblDatBan (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    banId BIGINT NOT NULL,
+    gioHen DATETIME NOT NULL,
+    ketThuc DATETIME NOT NULL,
+    tenKhach VARCHAR(120) NOT NULL,
+    dienThoai VARCHAR(120) NOT NULL,
+    UNIQUE (banId, gioHen),
+    CHECK (ketThuc > gioHen)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE tblLoaiMon (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    ten VARCHAR(120) NOT NULL,
+    UNIQUE (ten)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE tblMonAn ADD FOREIGN KEY (loaiId) REFERENCES tblLoaiMon(id);
+ALTER TABLE tblDatBan ADD FOREIGN KEY (banId) REFERENCES tblBan(id);
